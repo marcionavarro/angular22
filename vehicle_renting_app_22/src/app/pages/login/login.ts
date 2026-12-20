@@ -19,8 +19,10 @@ export class Login {
   onLogin() {
     debugger;
     if (this.loginObj.userName === 'admin' && this.loginObj.password === 'admin123') {
+      localStorage.setItem('cartUser', this.loginObj.userName);
       this.router.navigateByUrl('/dashboard');
     } else if (this.loginObj.userName === 'user' && this.loginObj.password === 'admin123') {
+      localStorage.setItem('cartUser', this.loginObj.userName);
       this.router.navigateByUrl('/user-dashboard');
     } else {
       alert('Usuário ou senha inválidos. Por favor, tente novamente.');

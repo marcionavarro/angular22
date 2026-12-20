@@ -484,3 +484,833 @@ a:hover {
     font-size: 2rem;
   }
 }
+
+.app-layout {
+  min-height: 100vh;
+  background: var(--app-background);
+}
+
+.app-topbar {
+  position: sticky;
+  z-index: 1020;
+  top: 0;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface);
+}
+
+.app-topbar-inner {
+  display: flex;
+  width: min(100%, 1600px);
+  min-height: 4.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.app-brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--app-text);
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.app-brand:hover {
+  color: var(--app-text);
+}
+
+.app-brand-mark {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  color: var(--app-accent);
+}
+
+.app-brand-mark svg {
+  width: 100%;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.app-brand-divider {
+  color: var(--app-accent);
+}
+
+.app-navigation {
+  display: flex;
+  height: 4.75rem;
+  align-items: stretch;
+  gap: 0.25rem;
+}
+
+.app-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.9rem;
+  color: var(--app-text-secondary);
+  font-size: 0.88rem;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+
+.app-nav-link:hover {
+  color: var(--app-primary);
+}
+
+.app-nav-link[aria-current="page"] {
+  color: var(--app-primary);
+  font-weight: 650;
+}
+
+.app-nav-link[aria-current="page"]::after {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0;
+  left: 0.9rem;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--app-primary);
+  content: "";
+}
+
+.app-user-menu {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.app-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.app-user-avatar {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(var(--app-primary-rgb), 0.24);
+  border-radius: 50%;
+  background: rgba(var(--app-primary-rgb), 0.14);
+  color: var(--app-primary);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.app-user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.app-user-name {
+  color: var(--app-text);
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.app-user-role {
+  color: var(--app-text-secondary);
+  font-size: 0.72rem;
+  line-height: 1.2;
+}
+
+.app-logout-button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: var(--app-text-secondary);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.app-logout-button:hover,
+.app-logout-button:focus-visible {
+  border-color: var(--app-danger);
+  background: rgba(248, 113, 113, 0.08);
+  color: var(--app-danger);
+}
+
+.app-logout-button svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.app-layout-content {
+  min-height: calc(100vh - 4.75rem);
+}
+
+@media (max-width: 1100px) {
+  .app-topbar-inner {
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding: 0 1.5rem;
+  }
+
+  .app-navigation {
+    order: 3;
+    width: 100%;
+    height: 3.5rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+
+  .app-nav-link {
+    padding: 0 0.75rem;
+  }
+
+  .app-layout-content {
+    min-height: calc(100vh - 8.25rem);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .app-topbar-inner {
+    padding: 0 1rem;
+  }
+
+  .app-user-menu {
+    gap: 0.55rem;
+  }
+
+  .app-user-details {
+    display: none;
+  }
+
+  .app-logout-button {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .app-logout-button span {
+    display: none;
+  }
+}
+
+.vehicle-page {
+  width: min(100%, 1600px);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.vehicle-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.vehicle-breadcrumb {
+  margin-bottom: 0.6rem;
+  color: var(--app-text-secondary);
+  font-size: 0.8rem;
+}
+
+.vehicle-breadcrumb span {
+  margin: 0 0.4rem;
+  color: var(--app-border);
+}
+
+.vehicle-page-heading h1 {
+  margin: 0 0 0.35rem;
+  color: var(--app-text);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.vehicle-page-heading p {
+  margin: 0;
+  color: var(--app-text-secondary);
+  font-size: 0.92rem;
+}
+
+.vehicle-page .vehicle-add-button,
+.vehicle-page .vehicle-save-button {
+  border-color: var(--app-primary);
+  background: var(--app-primary);
+  color: #ffffff;
+  font-weight: 650;
+}
+
+.vehicle-page .vehicle-add-button:hover,
+.vehicle-page .vehicle-save-button:hover {
+  border-color: var(--app-primary-hover);
+  background: var(--app-primary-hover);
+}
+
+.vehicle-add-button {
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.65rem;
+  white-space: nowrap;
+}
+
+.vehicle-add-button > span {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.vehicle-card {
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 0.85rem;
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: 0 0.35rem 1.2rem rgba(2, 8, 23, 0.08);
+}
+
+.vehicle-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+  border-bottom: 1px solid var(--app-border);
+}
+
+.vehicle-section-kicker {
+  margin-bottom: 0.4rem;
+  color: var(--app-text-secondary);
+  font-size: 0.65rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+}
+
+.vehicle-card-heading h2 {
+  margin: 0;
+  color: var(--app-text);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.vehicle-card-heading p {
+  margin: 0.45rem 0 0;
+  color: var(--app-text-secondary);
+  font-size: 0.82rem;
+}
+
+.vehicle-count {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  color: var(--app-text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.vehicle-icon-button {
+  display: inline-grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.45rem;
+  background: transparent;
+  color: var(--app-text-secondary);
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.vehicle-icon-button:hover {
+  border-color: var(--app-border);
+  background: var(--app-surface-raised);
+  color: var(--app-primary);
+}
+
+.vehicle-icon-button svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.vehicle-list-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.4rem;
+}
+
+.vehicle-search {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.vehicle-search svg {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0.8rem;
+  width: 1rem;
+  height: 1rem;
+  transform: translateY(-50%);
+  stroke: var(--app-text-secondary);
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.vehicle-search .form-control,
+.vehicle-form .form-control {
+  min-height: 2.55rem;
+  border-color: var(--app-border);
+  border-radius: 0.55rem;
+  background-color: var(--app-background);
+  color: var(--app-text);
+  font-size: 0.82rem;
+}
+
+.vehicle-search .form-control {
+  padding-left: 2.35rem;
+}
+
+.vehicle-search .form-control::placeholder,
+.vehicle-form .form-control::placeholder {
+  color: var(--app-text-secondary);
+  opacity: 0.8;
+}
+
+.vehicle-search .form-control:focus,
+.vehicle-form .form-control:focus {
+  border-color: var(--app-primary);
+  background-color: var(--app-background);
+  color: var(--app-text);
+  box-shadow: 0 0 0 0.18rem rgba(var(--app-primary-rgb), 0.16);
+}
+
+.vehicle-filter-button {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--app-border);
+  border-radius: 0.55rem;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.vehicle-filter-button:hover {
+  border-color: var(--app-primary);
+  color: var(--app-primary);
+}
+
+.vehicle-filter-button svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.vehicle-table-wrap {
+  padding: 0 1.4rem;
+}
+
+.vehicle-table {
+  min-width: 650px;
+  color: var(--app-text);
+}
+
+.vehicle-table > :not(caption) > * > * {
+  padding: 0.9rem 0.55rem;
+  border-bottom-color: var(--app-border);
+  background: transparent;
+  color: inherit;
+  vertical-align: middle;
+}
+
+.vehicle-table thead th {
+  color: var(--app-text-secondary);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.vehicle-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.vehicle-table tbody td {
+  font-size: 0.77rem;
+}
+
+.vehicle-identity {
+  display: flex;
+  min-width: 11rem;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.vehicle-thumbnail {
+  display: grid;
+  width: 2.75rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(var(--app-primary-rgb), 0.16);
+  border-radius: 0.5rem;
+  background: rgba(var(--app-primary-rgb), 0.1);
+  color: var(--app-primary);
+}
+
+.vehicle-thumbnail-blue {
+  border-color: rgba(34, 211, 238, 0.18);
+  background: rgba(34, 211, 238, 0.09);
+  color: var(--app-info);
+}
+
+.vehicle-thumbnail-orange {
+  border-color: rgba(245, 158, 11, 0.18);
+  background: rgba(245, 158, 11, 0.09);
+  color: var(--app-accent);
+}
+
+.vehicle-thumbnail-green {
+  border-color: rgba(74, 222, 128, 0.18);
+  background: rgba(74, 222, 128, 0.09);
+  color: var(--app-success);
+}
+
+.vehicle-thumbnail svg {
+  width: 2rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.45;
+}
+
+.vehicle-name,
+.vehicle-subtitle {
+  display: block;
+  white-space: nowrap;
+}
+
+.vehicle-name {
+  color: var(--app-text);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.vehicle-subtitle {
+  margin-top: 0.2rem;
+  color: var(--app-text-secondary);
+  font-size: 0.66rem;
+}
+
+.vehicle-registration {
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.vehicle-rate {
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.vehicle-rate span {
+  margin-left: 0.15rem;
+  color: var(--app-text-secondary);
+  font-size: 0.66rem;
+  font-weight: 450;
+}
+
+.vehicle-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.vehicle-status::before {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.vehicle-status-available {
+  background: rgba(74, 222, 128, 0.11);
+  color: var(--app-success);
+}
+
+.vehicle-status-rented {
+  background: rgba(var(--app-primary-rgb), 0.12);
+  color: var(--app-primary);
+}
+
+.vehicle-status-maintenance {
+  background: rgba(251, 146, 60, 0.12);
+  color: var(--app-warning);
+}
+
+.vehicle-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.15rem;
+}
+
+.vehicle-row-actions .vehicle-icon-button {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.vehicle-row-actions .vehicle-delete-button:hover {
+  border-color: rgba(248, 113, 113, 0.25);
+  background: rgba(248, 113, 113, 0.1);
+  color: var(--app-danger);
+}
+
+.vehicle-list-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.4rem;
+  border-top: 1px solid var(--app-border);
+  color: var(--app-text-secondary);
+  font-size: 0.72rem;
+}
+
+.vehicle-list-footer strong {
+  color: var(--app-text);
+  font-weight: 650;
+}
+
+.vehicle-pagination {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.vehicle-pagination button {
+  display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background: transparent;
+  color: var(--app-text-secondary);
+  font-size: 0.72rem;
+}
+
+.vehicle-pagination button:hover:not(:disabled),
+.vehicle-pagination button.vehicle-page-current {
+  border-color: rgba(var(--app-primary-rgb), 0.22);
+  background: rgba(var(--app-primary-rgb), 0.12);
+  color: var(--app-primary);
+}
+
+.vehicle-pagination button:disabled {
+  opacity: 0.4;
+}
+
+.vehicle-form-card .vehicle-card-heading {
+  align-items: flex-start;
+  padding-bottom: 1.1rem;
+}
+
+.vehicle-form-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(var(--app-primary-rgb), 0.2);
+  border-radius: 0.65rem;
+  background: rgba(var(--app-primary-rgb), 0.1);
+  color: var(--app-primary);
+}
+
+.vehicle-form-icon svg {
+  width: 1.35rem;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.vehicle-form {
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+.vehicle-form .form-label {
+  margin-bottom: 0.4rem;
+  color: var(--app-text-secondary);
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.vehicle-form .form-control {
+  min-height: 2.55rem;
+  padding: 0.5rem 0.7rem;
+}
+
+.vehicle-form .form-control:disabled {
+  border-style: dashed;
+  background: var(--app-surface-raised);
+  color: var(--app-text-secondary);
+  opacity: 0.85;
+}
+
+.vehicle-form .form-text {
+  margin-top: 0.35rem;
+  color: var(--app-text-secondary);
+  font-size: 0.68rem;
+}
+
+.vehicle-rate-input {
+  position: relative;
+}
+
+.vehicle-rate-input > span {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 0.7rem;
+  transform: translateY(-50%);
+  color: var(--app-text-secondary);
+  font-size: 0.78rem;
+}
+
+.vehicle-rate-input .form-control {
+  padding-left: 2.5rem;
+}
+
+.vehicle-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--app-border);
+}
+
+.vehicle-cancel-button,
+.vehicle-save-button {
+  min-height: 2.6rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.vehicle-cancel-button {
+  border: 1px solid var(--app-border);
+  background: transparent;
+  color: var(--app-text-secondary);
+}
+
+.vehicle-cancel-button:hover {
+  border-color: var(--app-text-secondary);
+  color: var(--app-text);
+}
+
+.vehicle-save-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vehicle-save-button span {
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+  .vehicle-page-heading {
+    align-items: flex-start;
+  }
+
+  .vehicle-card-heading,
+  .vehicle-list-tools {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .vehicle-table-wrap {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .vehicle-list-footer {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .vehicle-form {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .vehicle-page-heading {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vehicle-add-button {
+    justify-content: center;
+  }
+
+  .vehicle-list-tools {
+    align-items: stretch;
+  }
+
+  .vehicle-filter-button {
+    justify-content: center;
+  }
+
+  .vehicle-list-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vehicle-pagination {
+    align-self: flex-end;
+  }
+}

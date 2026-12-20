@@ -1,1 +1,56 @@
-<p>layout works!</p>
+<div class="app-layout">
+  <header class="app-topbar">
+    <div class="app-topbar-inner">
+      <a class="app-brand" href="/dashboard" aria-label="Drive Desk — dashboard">
+        <span class="app-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <path d="M20 3 37 20 20 37 3 20 20 3Z" />
+            <path d="m20 13 7 7-7 7-7-7 7-7Z" />
+          </svg>
+        </span>
+        <span>DRIVE<span class="app-brand-divider">/</span>DESK</span>
+      </a>
+
+      <nav class="app-navigation" aria-label="Navegação principal">
+        @for (link of navLinks; track link.route) {
+          <a
+            class="app-nav-link"
+            [routerLink]="link.route"
+            routerLinkActive="app-nav-link-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            ariaCurrentWhenActive="page"
+          >
+            {{ link.label }}
+          </a>
+        }
+      </nav>
+
+      <div class="app-user-menu">
+        <div class="app-user-profile" aria-label="Usuário conectado: Admin Demo, Administrador">
+          <span class="app-user-avatar" aria-hidden="true">
+            {{ loggedUserName.charAt(0) + loggedUserName.charAt(1) }}
+          </span>
+          <span class="app-user-details">
+            <span class="app-user-name">{{ loggedUserName }}</span>
+            <span class="app-user-role">Administrador</span>
+          </span>
+        </div>
+        <button
+          class="app-logout-button"
+          type="button"
+          aria-label="Sair da conta"
+          (click)="logOff()"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M8 3.5H4.5v13H8M11.5 6.5 15 10l-3.5 3.5M7 10h8" />
+          </svg>
+          <span>Sair</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-layout-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

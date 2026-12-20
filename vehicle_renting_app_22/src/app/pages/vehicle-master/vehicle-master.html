@@ -1,0 +1,299 @@
+<section class="vehicle-page">
+  <header class="vehicle-page-heading">
+    <div>
+      <div class="vehicle-breadcrumb">Frota <span>/</span> Veículos</div>
+      <h1>Veículos</h1>
+      <p>Cadastre e gerencie os veículos disponíveis para locação.</p>
+    </div>
+    <button class="btn btn-primary vehicle-add-button" type="button">
+      <span aria-hidden="true">+</span>
+      Novo veículo
+    </button>
+  </header>
+
+  <div class="row g-4 align-items-start">
+    <div class="col-xl-8">
+      <section class="card vehicle-card h-100" aria-labelledby="vehicle-list-title">
+        <div class="vehicle-card-heading">
+          <div>
+            <div class="vehicle-section-kicker">GERENCIAMENTO DA FROTA</div>
+            <div class="d-flex align-items-center gap-2">
+              <h2 id="vehicle-list-title">Lista de veículos</h2>
+              <span class="vehicle-count">4 veículos</span>
+            </div>
+          </div>
+          <button class="vehicle-icon-button" type="button" aria-label="Mais opções da lista">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="4" cy="10" r="1" />
+              <circle cx="10" cy="10" r="1" />
+              <circle cx="16" cy="10" r="1" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="vehicle-list-tools">
+          <label class="vehicle-search">
+            <span class="visually-hidden">Buscar veículos</span>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="8.8" cy="8.8" r="5.8" />
+              <path d="m13.2 13.2 4 4" />
+            </svg>
+            <input type="search" class="form-control" placeholder="Buscar por modelo ou placa..." />
+          </label>
+          <button class="vehicle-filter-button" type="button">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3 5h14M5.5 10h9M8 15h4" />
+            </svg>
+            Filtrar
+          </button>
+        </div>
+
+        <div class="table-responsive vehicle-table-wrap">
+          <table class="table vehicle-table align-middle mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Veículo</th>
+                <th scope="col">Placa</th>
+                <th scope="col">Ano</th>
+                <th scope="col">Diária</th>
+                <th scope="col">Status</th>
+                <th scope="col"><span class="visually-hidden">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="vehicle-identity">
+                    <span class="vehicle-thumbnail" aria-hidden="true">
+                      <svg viewBox="0 0 40 24" fill="none">
+                        <path d="m5 15 3-7h20l6 7v5H5v-5Z" />
+                        <path d="m10 8 2-4h11l4 4M9 14h21" />
+                        <circle cx="11" cy="20" r="2" />
+                        <circle cx="28" cy="20" r="2" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="vehicle-name">Toyota Corolla</span>
+                      <span class="vehicle-subtitle">Prata · ID #CAR-001</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="vehicle-registration">ABC1D23</td>
+                <td>2023</td>
+                <td class="vehicle-rate">R$ 189<span>/dia</span></td>
+                <td><span class="vehicle-status vehicle-status-available">Disponível</span></td>
+                <td>
+                  <div class="vehicle-row-actions">
+                    <button class="vehicle-icon-button" type="button" aria-label="Editar Toyota Corolla">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="m12.8 4.2 3 3M4 16l3.5-.7L16 6.8a1.8 1.8 0 0 0-2.5-2.5L5 12.8 4 16Z" />
+                      </svg>
+                    </button>
+                    <button class="vehicle-icon-button vehicle-delete-button" type="button" aria-label="Excluir Toyota Corolla">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4.5 6h11M8 6V4h4v2m2.5 0-.7 10H6.2L5.5 6m3 3v4m3-4v4" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vehicle-identity">
+                    <span class="vehicle-thumbnail vehicle-thumbnail-blue" aria-hidden="true">
+                      <svg viewBox="0 0 40 24" fill="none">
+                        <path d="m5 15 3-7h20l6 7v5H5v-5Z" />
+                        <path d="m10 8 2-4h11l4 4M9 14h21" />
+                        <circle cx="11" cy="20" r="2" />
+                        <circle cx="28" cy="20" r="2" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="vehicle-name">Honda Civic</span>
+                      <span class="vehicle-subtitle">Azul · ID #CAR-002</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="vehicle-registration">DEF4G56</td>
+                <td>2022</td>
+                <td class="vehicle-rate">R$ 215<span>/dia</span></td>
+                <td><span class="vehicle-status vehicle-status-rented">Alugado</span></td>
+                <td>
+                  <div class="vehicle-row-actions">
+                    <button class="vehicle-icon-button" type="button" aria-label="Editar Honda Civic">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="m12.8 4.2 3 3M4 16l3.5-.7L16 6.8a1.8 1.8 0 0 0-2.5-2.5L5 12.8 4 16Z" />
+                      </svg>
+                    </button>
+                    <button class="vehicle-icon-button vehicle-delete-button" type="button" aria-label="Excluir Honda Civic">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4.5 6h11M8 6V4h4v2m2.5 0-.7 10H6.2L5.5 6m3 3v4m3-4v4" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vehicle-identity">
+                    <span class="vehicle-thumbnail vehicle-thumbnail-orange" aria-hidden="true">
+                      <svg viewBox="0 0 40 24" fill="none">
+                        <path d="m5 15 3-7h20l6 7v5H5v-5Z" />
+                        <path d="m10 8 2-4h11l4 4M9 14h21" />
+                        <circle cx="11" cy="20" r="2" />
+                        <circle cx="28" cy="20" r="2" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="vehicle-name">Jeep Renegade</span>
+                      <span class="vehicle-subtitle">Branco · ID #CAR-003</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="vehicle-registration">GHI7J89</td>
+                <td>2024</td>
+                <td class="vehicle-rate">R$ 260<span>/dia</span></td>
+                <td><span class="vehicle-status vehicle-status-available">Disponível</span></td>
+                <td>
+                  <div class="vehicle-row-actions">
+                    <button class="vehicle-icon-button" type="button" aria-label="Editar Jeep Renegade">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="m12.8 4.2 3 3M4 16l3.5-.7L16 6.8a1.8 1.8 0 0 0-2.5-2.5L5 12.8 4 16Z" />
+                      </svg>
+                    </button>
+                    <button class="vehicle-icon-button vehicle-delete-button" type="button" aria-label="Excluir Jeep Renegade">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4.5 6h11M8 6V4h4v2m2.5 0-.7 10H6.2L5.5 6m3 3v4m3-4v4" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="vehicle-identity">
+                    <span class="vehicle-thumbnail vehicle-thumbnail-green" aria-hidden="true">
+                      <svg viewBox="0 0 40 24" fill="none">
+                        <path d="m5 15 3-7h20l6 7v5H5v-5Z" />
+                        <path d="m10 8 2-4h11l4 4M9 14h21" />
+                        <circle cx="11" cy="20" r="2" />
+                        <circle cx="28" cy="20" r="2" />
+                      </svg>
+                    </span>
+                    <span>
+                      <span class="vehicle-name">Hyundai HB20</span>
+                      <span class="vehicle-subtitle">Cinza · ID #CAR-004</span>
+                    </span>
+                  </div>
+                </td>
+                <td class="vehicle-registration">JKL0M12</td>
+                <td>2021</td>
+                <td class="vehicle-rate">R$ 145<span>/dia</span></td>
+                <td><span class="vehicle-status vehicle-status-maintenance">Manutenção</span></td>
+                <td>
+                  <div class="vehicle-row-actions">
+                    <button class="vehicle-icon-button" type="button" aria-label="Editar Hyundai HB20">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="m12.8 4.2 3 3M4 16l3.5-.7L16 6.8a1.8 1.8 0 0 0-2.5-2.5L5 12.8 4 16Z" />
+                      </svg>
+                    </button>
+                    <button class="vehicle-icon-button vehicle-delete-button" type="button" aria-label="Excluir Hyundai HB20">
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4.5 6h11M8 6V4h4v2m2.5 0-.7 10H6.2L5.5 6m3 3v4m3-4v4" />
+                      </svg>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <footer class="vehicle-list-footer">
+          <span>Exibindo <strong>4</strong> de <strong>12</strong> veículos</span>
+          <nav class="vehicle-pagination" aria-label="Paginação da lista de veículos">
+            <button type="button" disabled aria-label="Página anterior">‹</button>
+            <button type="button" class="vehicle-page-current" aria-current="page">1</button>
+            <button type="button">2</button>
+            <button type="button">3</button>
+            <button type="button" aria-label="Próxima página">›</button>
+          </nav>
+        </footer>
+      </section>
+    </div>
+
+    <div class="col-xl-4">
+      <section class="card vehicle-card vehicle-form-card" aria-labelledby="vehicle-form-title">
+        <div class="vehicle-card-heading">
+          <div>
+            <div class="vehicle-section-kicker">CADASTRO</div>
+            <h2 id="vehicle-form-title">Novo veículo</h2>
+            <p>Preencha os dados para adicionar à frota.</p>
+          </div>
+          <span class="vehicle-form-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m3 15 2-5h14l2 5v4H3v-4Z" />
+              <path d="m6 10 1.5-4h9L18 10M6 15h.01M18 15h.01M8 19v2m8-2v2" />
+            </svg>
+          </span>
+        </div>
+
+        <form class="vehicle-form">
+          <div class="row g-3">
+            <div class="col-6">
+              <label for="car-id" class="form-label">ID do veículo</label>
+              <input id="car-id" class="form-control" type="text" value="Gerado ao salvar" disabled />
+            </div>
+            <div class="col-6">
+              <label for="car-year" class="form-label">Ano</label>
+              <input id="car-year" class="form-control" type="number" placeholder="2024" min="1900" max="2099" />
+            </div>
+            <div class="col-6">
+              <label for="car-brand" class="form-label">Marca</label>
+              <input id="car-brand" class="form-control" type="text" placeholder="Ex.: Toyota" required />
+            </div>
+            <div class="col-6">
+              <label for="car-model" class="form-label">Modelo</label>
+              <input id="car-model" class="form-control" type="text" placeholder="Ex.: Corolla" required />
+            </div>
+            <div class="col-6">
+              <label for="car-color" class="form-label">Cor</label>
+              <input id="car-color" class="form-control" type="text" placeholder="Ex.: Prata" />
+            </div>
+            <div class="col-6">
+              <label for="daily-rate" class="form-label">Diária (R$)</label>
+              <div class="vehicle-rate-input">
+                <span aria-hidden="true">R$</span>
+                <input id="daily-rate" class="form-control" type="number" placeholder="0,00" min="0" step="0.01" required />
+              </div>
+            </div>
+            <div class="col-12">
+              <label for="registration" class="form-label">Placa</label>
+              <input
+                id="registration"
+                class="form-control text-uppercase"
+                type="text"
+                placeholder="ABC1D23"
+                maxlength="7"
+                required
+              />
+            </div>
+            <div class="col-12">
+              <label for="car-image" class="form-label">URL da imagem</label>
+              <input id="car-image" class="form-control" type="url" placeholder="https://exemplo.com/veiculo.jpg" />
+              <div class="form-text">Cole o endereço de uma imagem do veículo.</div>
+            </div>
+          </div>
+
+          <div class="vehicle-form-actions">
+            <button class="btn vehicle-cancel-button" type="reset">Limpar</button>
+            <button class="btn btn-primary vehicle-save-button" type="button">
+              Salvar veículo
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
+</section>
